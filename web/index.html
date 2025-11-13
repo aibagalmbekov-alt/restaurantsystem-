@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>🍽️ Aibek’s Restaurant Ordering System</title>
+    <style>
+        body {
+          background-color: #fff8f0;
+          font-family: "Poppins", sans-serif;
+          text-align: center;
+          margin: 0;
+          padding: 0;
+        }
+
+        h1 {
+          color: #d14f4f;
+          margin-top: 30px;
+          font-size: 2.2em;
+        }
+
+        .menu {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          margin-top: 40px;
+          gap: 40px;
+        }
+
+        .item {
+          background: #ffe7d1;
+          border-radius: 20px;
+          padding: 20px;
+          width: 220px;
+          box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+          transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .item:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 6px 10px rgba(0,0,0,0.25);
+        }
+
+        .item img {
+          width: 180px;
+          height: 180px;
+          border-radius: 20px;
+          object-fit: cover;
+        }
+
+        .item h3 {
+          margin: 10px 0;
+          color: #333;
+        }
+
+        button {
+          background-color: #d14f4f;
+          color: white;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 10px;
+          font-size: 15px;
+          cursor: pointer;
+          transition: background 0.3s;
+        }
+
+        button:hover {
+          background-color: #b93c3c;
+        }
+
+        .result {
+          margin-top: 50px;
+          font-size: 18px;
+          color: #222;
+        }
+
+        footer {
+          margin-top: 60px;
+          font-size: 13px;
+          color: #777;
+        }
+    </style>
+</head>
+
+<body>
+<h1> Welcome to Aibek’s Restaurant </h1>
+
+<div class="menu">
+    <div class="item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1404/1404945.png" alt="Pizza">
+        <h3>Pizza</h3>
+        <button onclick="orderFood('pizza')">Order Pizza</button>
+    </div>
+
+    <div class="item">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" alt="Burger">
+        <h3>Burger</h3>
+        <button onclick="orderFood('burger')">Order Burger</button>
+    </div>
+
+    <div class="item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Pasta">
+        <h3>Pasta</h3>
+        <button onclick="orderFood('pasta')">Order Pasta</button>
+    </div>
+
+    <div class="item">
+        <img src="https://cdn-icons-png.flaticon.com/512/1057/1057035.png" alt="Drink">
+        <h3>Drink</h3>
+        <button onclick="orderFood('drink')">Order Drink</button>
+    </div>
+</div>
+
+<div class="result" id="result">Click a button to order your meal 🍽️</div>
+
+<footer>© 2025 Aibek’s Restaurant | Developed for Design Patterns Project</footer>
+
+<script>
+    async function orderFood(type) {
+      try {
+        const response = await fetch(`http://localhost:8080/order?food=${type}`);
+        if (!response.ok) throw new Error("Server error");
+        const text = await response.text();
+
+        const result = document.getElementById("result");
+        result.style.color = "#2c2c2c";
+        result.innerHTML = ` <b>${text}</b>`;
+
+        // Анимация при заказе
+        result.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1.1)", color: "#d14f4f" },
+            { transform: "scale(1)" }
+          ],
+          { duration: 500 }
+        );
+      } catch (error) {
+        document.getElementById("result").innerHTML = " Failed to connect to backend. Make sure the Java server is running!";
+      }
+    }
+</script>
+</body>
+</html>
